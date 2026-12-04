@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0B1520">
+<title>ServiPOS · Una plataforma, múltiples sectores</title>
+<meta name="description" content="ServiPOS: gestión y venta de servicios para talleres, belleza, técnicos, limpieza, profesionales y consultorías.">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/servipos.css?v=1">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><i>S</i> ServiPOS</div>
+  <div class="sp"></div>
+  <button class="iconbtn" id="btnMenu" aria-label="Menú"></button>
+</header>
+
+<aside id="sidebar"></aside>
+
+<main id="view"></main>
+
+<nav id="dock"></nav>
+
+<div id="menu">
+  <div class="mask"></div>
+  <div class="pane">
+    <div class="sh-h" style="margin-bottom:4px"><h2>ServiPOS</h2><button class="sh-x" aria-label="Cerrar"></button></div>
+    <div class="grp">Espacio de trabajo</div>
+    <div id="menuLista"></div>
+  </div>
+</div>
+
+<div id="layer"></div>
+
+<script src="js/vista.js?v=1"></script>
+<script src="js/ruta.js?v=1"></script>
+<script src="js/sound.js?v=1"></script>
+<script src="js/sectores.js?v=1"></script>
+<script src="js/datos.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+<script src="js/pantallas.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+<script>
+  document.getElementById("btnMenu").innerHTML = window.PPUI.I.menu;
+  document.querySelector("#menu .sh-x").innerHTML = window.PPUI.I.x;
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
